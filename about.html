@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SDG Home Concepts - Luxury Home Remodeling & Interiors</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #1a1a1a;
+            --accent-color: #d4a574;
+            --light-bg: #f8f9fa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Navigation */
+        .navbar {
+            transition: all 0.3s ease;
+            padding: 1.5rem 0;
+        }
+
+        .navbar.scrolled {
+            background-color: #fff !important;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 0.8rem 0;
+        }
+
+        .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+
+        .navbar-nav .nav-link {
+            color: #fff;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            margin: 0 1rem;
+            transition: color 0.3s;
+        }
+
+        .navbar.scrolled .nav-link {
+            color: #333;
+        }
+
+        .navbar.scrolled .navbar-brand {
+            color: #333;
+        }
+
+        .nav-link:hover {
+            color: var(--accent-color) !important;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                        url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1920') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-align: center;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            letter-spacing: 3px;
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            letter-spacing: 4px;
+            font-weight: 300;
+            margin-bottom: 2rem;
+        }
+
+        .btn-custom {
+            border: 2px solid #fff;
+            background: transparent;
+            color: #fff;
+            padding: 0.8rem 2rem;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-custom:hover {
+            background: #fff;
+            color: #333;
+        }
+
+        .btn-dark-custom {
+            border: 2px solid var(--primary-color);
+            background: transparent;
+            color: var(--primary-color);
+            padding: 0.8rem 2rem;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+        }
+
+        .btn-dark-custom:hover {
+            background: var(--primary-color);
+            color: #fff;
+        }
+
+        /* Section Titles */
+        .section-title {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Project Cards */
+        .project-card {
+            overflow: hidden;
+            cursor: pointer;
+            margin-bottom: 2rem;
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            transition: transform 0.7s ease;
+        }
+
+        .project-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .project-info h3 {
+            font-size: 1.5rem;
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-info p {
+            font-size: 0.9rem;
+            color: #666;
+            letter-spacing: 1px;
+        }
+
+        /* About Blocks */
+        .about-block {
+            padding: 5rem 3rem;
+        }
+
+        .about-block h3 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        .about-block p {
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .bg-beige {
+            background-color: #f5e6d3;
+        }
+
+        .about-image {
+            height: 100%;
+            min-height: 400px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Gallery */
+        .gallery-item {
+            overflow: hidden;
+            height: 350px;
+            margin-bottom: 1.5rem;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Testimonials */
+        .testimonial-section {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+                        url('https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=1920') center/cover;
+            color: #fff;
+            padding: 5rem 0;
+        }
+
+        .testimonial-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .testimonial-text {
+            font-size: 1.5rem;
+            font-style: italic;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .testimonial-author {
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+        }
+
+        .testimonial-nav button {
+            background: transparent;
+            border: 2px solid #fff;
+            color: #fff;
+            padding: 0.5rem 1rem;
+            margin: 0 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .testimonial-nav button:hover {
+            background: #fff;
+            color: #333;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background-color: var(--primary-color);
+            color: #fff;
+            padding: 5rem 0;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-light-custom {
+            background: #fff;
+            color: var(--primary-color);
+            border: none;
+            padding: 1rem 2.5rem;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+        }
+
+        .btn-light-custom:hover {
+            background: #f0f0f0;
+        }
+
+        /* Contact Section */
+        .contact-info-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-info-item i {
+            color: var(--accent-color);
+            margin-right: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .social-icons a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            border: 1px solid #ddd;
+            text-align: center;
+            line-height: 40px;
+            margin-right: 1rem;
+            color: #333;
+            transition: all 0.3s;
+        }
+
+        .social-icons a:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        .form-control {
+            padding: 0.8rem 1rem;
+            border: 1px solid #ddd;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: var(--accent-color);
+            box-shadow: none;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: #fff;
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        footer .footer-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+
+        footer .footer-links a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 1rem;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        footer .footer-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .press-logos {
+            opacity: 0.4;
+            font-size: 1.5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-content p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .about-block {
+                padding: 3rem 2rem;
+            }
+
+            .about-image {
+                min-height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand text-white" href="#">SDG HOME CONCEPTS</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">HOME</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">ABOUT</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#services">SERVICES</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#portfolio">PORTFOLIO</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#testimonials">TESTIMONIALS</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">CONTACT</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="hero-content">
+            <h1>The Key To Your Dream Home</h1>
+            <p>LUXURY HOME REMODELING & INTERIORS</p>
+            <a href="#about" class="btn-custom">SCROLL TO VIEW ↓</a>
+        </div>
+    </section>
+
+    <!-- Collection Showcase -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <p class="section-subtitle">INTRODUCING</p>
+                <h2 class="section-title">The Koltun Coastal Collection</h2>
+                <p class="text-muted">Airy, Beach-Inspired Homes</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="project-card">
+                        <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800" alt="Coastal Haven">
+                        <div class="project-info text-center">
+                            <h3>Coastal Haven</h3>
+                            <p>Malibu, CA</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="project-card">
+                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800" alt="Modern Estate">
+                        <div class="project-info text-center">
+                            <h3>Modern Estate</h3>
+                            <p>Beverly Hills, CA</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="project-card">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800" alt="Urban Luxury">
+                        <div class="project-info text-center">
+                            <h3>Urban Luxury</h3>
+                            <p>Los Angeles, CA</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                <button class="btn-dark-custom">SEE ALL HOMES</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section - Three Blocks -->
+    <section id="about">
+        <!-- Who We Are -->
+        <div class="row g-0">
+            <div class="col-md-6 about-block bg-white">
+                <h3>Who we are</h3>
+                <p>Prous Homes is a boutique, full-service custom home building company founded in 2006 by Matt and Krista Prous. Over the past 15 years, we have developed a reputation for designing and building some of the most sought after homes. Each a reflection of our client's individual style.</p>
+            </div>
+            <div class="col-md-6">
+                <div class="about-image" style="background-image: url('https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=1000')"></div>
+            </div>
+        </div>
+
+        <!-- What We Do -->
+        <div class="row g-0">
+            <div class="col-md-6 order-md-1 order-2">
+                <div class="about-image" style="background-image: url('https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=1000')"></div>
+            </div>
+            <div class="col-md-6 about-block bg-beige order-md-2 order-1">
+                <h3>What we do</h3>
+                <p>We love what we do! We love bringing our client's visions to life. We pride ourselves in keeping projects on time and budget, because that is of the utmost importance to us. And in doing so, we have built lasting friendships.</p>
+            </div>
+        </div>
+
+        <!-- Where We Work -->
+        <div class="row g-0">
+            <div class="col-md-6 about-block bg-dark text-white">
+                <h3>Where we do it</h3>
+                <p style="color: #ccc;">At Prous Homes, we take pride in our work. We live in the communities we build in. And our clients are our friends and neighbors. Throughout the process, it isn't just about the house, it's about making our relationships as beautiful as the work we produce.</p>
+            </div>
+            <div class="col-md-6">
+                <div class="about-image" style="background-image: url('https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=1000')"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What We Offer -->
+    <section id="services" class="py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6 mb-4 mb-md-0">
+                    <img src="https://images.unsplash.com/photo-1600210492493-0946911123ea?w=1000" alt="Interior Design" class="img-fluid shadow">
+                </div>
+                <div class="col-md-6">
+                    <p class="section-subtitle">SERVICES</p>
+                    <h2 class="section-title">What We Offer</h2>
+                    <p class="mb-3">At SDG Home Concepts, we specialize in transforming houses into extraordinary homes. Our comprehensive services include custom home remodeling, luxury interior design, kitchen and bathroom renovations, and complete home styling.</p>
+                    <p class="mb-4">Every project is approached with meticulous attention to detail, ensuring that your vision is brought to life with the highest standards of craftsmanship and design excellence.</p>
+                    <button class="btn-dark-custom">LEARN MORE</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Projects -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <p class="section-subtitle">FEATURED SOLD HOMES</p>
+                <h2 class="section-title">The Key To Your Dream Home.</h2>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="project-card">
+                        <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800" alt="Classic Manor">
+                        <div class="project-info text-center">
+                            <h3>Classic Manor</h3>
+                            <p>Pasadena, CA</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="project-card">
+                        <img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=800" alt="Contemporary Villa">
+                        <div class="project-info text-center">
+                            <h3>Contemporary Villa</h3>
+                            <p>Newport Beach, CA</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="project-card">
+                        <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800" alt="Elegant Residence">
+                        <div class="project-info text-center">
+                            <h3>Elegant Residence</h3>
+                            <p>Santa Monica, CA</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                <button class="btn-dark-custom">SEE ALL PROJECTS</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Press Logos -->
+    <section class="py-5">
+        <div class="container">
+            <p class="text-center section-subtitle mb-4">AS FEATURED IN</p>
+            <div class="d-flex flex-wrap justify-content-center align-items-center gap-5 press-logos">
+                <div style="font-family: 'Playfair Display', serif; font-size: 2rem;">AD</div>
+                <div style="font-family: 'Playfair Display', serif; font-size: 1.5rem;">LUXE</div>
+                <div style="font-size: 1.5rem; font-weight: bold;">ELLE DECOR</div>
+                <div style="font-family: 'Playfair Display', serif; font-size: 1.5rem;">ARCHITECTURAL DIGEST</div>
+                <div style="font-size: 1.2rem;">HOUSE BEAUTIFUL</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Strip -->
+    <section id="portfolio" class="py-5 bg-dark">
+        <div class="container">
+            <div class="text-center mb-5">
+                <p class="section-subtitle text-muted">CURRENT FEATURED PROJECTS</p>
+                <h2 class="section-title text-white">See What We Have In The Works</h2>
+            </div>
+            
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1600210492493-0946911123ea?w=1200" alt="Portfolio 1">
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1600607687644-c7171b42498f?w=1200" alt="Portfolio 2">
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=1200" alt="Portfolio 3">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section with Image -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6 mb-4 mb-md-0">
+                    <img src="https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?w=1000" alt="About Us" class="img-fluid">
+                </div>
+                <div class="col-md-6">
+                    <h2 class="section-title" style="font-style: italic;">About Us</h2>
+                    <p class="mb-3">Founded on the principles of excellence, integrity, and innovation, SDG Home Concepts has established itself as a premier luxury home remodeling and interior design firm.</p>
+                    <p class="mb-3">Our team of dedicated designers and craftsmen work tirelessly to ensure that every project reflects our clients' unique style and exceeds their expectations. We believe that your home should be a sanctuary that tells your story.</p>
+                    <p class="mb-4">From initial consultation to final reveal, we're committed to providing an exceptional experience and creating spaces that you'll love for years to come.</p>
+                    <button class="btn-dark-custom">READ OUR STORY</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interior Gallery -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <p class="section-subtitle">BROWSE GALLERIES</p>
+                <h2 class="section-title">Interior Transformations</h2>
+            </div>
+            
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1556912167-f556f1f39faa?w=600" alt="Interior 1">
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=600" alt="Interior 2">
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600" alt="Interior 3">
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1556912173-46c336c7fd55?w=600" alt="Interior 4">
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=600" alt="Interior 5">
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=600" alt="Interior 6">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="testimonial-section">
+        <div class="container">
+            <div class="testimonial-content">
+                <p class="testimonial-text" id="testimonialText">"SDG Home Concepts transformed our house into a dream home. Their attention to detail and commitment to excellence is unmatched."</p>
+                <p class="testimonial-author" id="testimonialAuthor">— The Johnson Family</p>
+                
+                <div class="testimonial-nav mt-4">
+                    <button id="prevTestimonial">←</button>
+                    <button id="nextTestimonial">→</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Want Exclusive Access Before<br>Listings Go Public?</h2>
+            <p class="mb-4 text-muted">Join our VIP list and be the first to know about new projects</p>
+            <button class="btn-light-custom">JOIN OUR VIP LIST</button>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 mb-5 mb-md-0">
+                    <h2 class="section-title">Get In Touch</h2>
+                    <p class="mb-4">Ready to transform your home? Let's start a conversation about your dream project.</p>
+                    
+                    <div class="contact-info-item">
+                        <i>📍</i>
+                        <div>
+                            <strong>Address</strong>
+                            <p class="text-muted">123 Design Avenue<br>Los Angeles, CA 90210</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-info-item">
+                        <i>📞</i>
+                        <div>
+                            <strong>Phone</strong>
+                            <p class="text-muted">(310) 555-0123</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-info-item">
+                        <i>✉️</i>
+                        <div>
+                            <strong>Email</strong>
+                            <p class="text-muted">info@sdghomeconcepts.com</p>
+                        </div>
+                    </div>
+
+                    <div class="social-icons mt-4">
+                        <a href="#">📷</a>
+                        <a href="#">f</a>
+                        <a href="#">in</a>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Name</label>
+                        <input type="text" class="form-control" placeholder="Your Name" id="contactName">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Email</label>
+                        <input type="email" class="form-control" placeholder="your@email.com" id="contactEmail">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Message</label>
+                        <textarea class="form-control" rows="5" placeholder="Tell us about your project..." id="contactMessage"></textarea>
+                    </div>
+                    <button class="btn btn-dark w-100 py-3" style="letter-spacing: 2px;" onclick="submitForm()">SEND MESSAGE</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-brand">SDG HOME CONCEPTS</div>
+            <p class="text-muted mb-4">Luxury Home Remodeling & Interiors</p>
+            
+            <div class="footer-links mb-4">
+                <a href="#about">About</a>
+                <a href="#services">Services</a>
+                <a href="#portfolio">Portfolio</a>
+                <a href="#contact">Contact</a>
+            </div>
+            
+            <div class="border-top border-secondary pt-4">
+                <p class="text-muted small mb-0">© 2025 SDG Home Concepts. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
